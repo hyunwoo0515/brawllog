@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10182d">
+  <title>BRAWLLOG</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" data-page="home"><span class="brand-mark">B</span>BRAWL<span>LOG</span></a>
+    <nav class="desktop-nav" aria-label="주 메뉴">
+      <button class="nav-link active" data-page="home">홈</button>
+      <button class="nav-link" data-page="brawlers">브롤러</button>
+      <button class="nav-link" data-page="search">플레이어 검색</button>
+    </nav>
+    <span class="demo-pill">DEMO</span>
+  </header>
+
+  <main id="app" class="app-shell">
+    <section id="homePage" class="page active">
+      <div class="hero">
+        <p class="eyebrow">BRAWL STARS PLAYER TRACKER</p>
+        <h1>전적을 한눈에,<br><span>기록을 더 선명하게.</span></h1>
+        <p class="hero-copy">플레이어 전적과 브롤러 정보를 확인하는 공간, BRAWLLOG.</p>
+      </div>
+      <section class="panel search-panel">
+        <div class="section-heading"><div><p class="eyebrow">PLAYER LOOKUP</p><h2>플레이어 검색</h2></div><span class="heading-icon">⌕</span></div>
+        <form id="homeSearchForm" class="search-form">
+          <label class="sr-only" for="homeTag">플레이어 태그</label>
+          <input id="homeTag" autocomplete="off" placeholder="플레이어 태그 입력 (예: #ABC123)" maxlength="20">
+          <button class="primary-btn" type="submit">검색 <span>→</span></button>
+        </form>
+        <p class="hint">플레이어 태그는 프로필에서 확인할 수 있어요.</p>
+      </section>
+      <section class="content-section">
+        <div class="section-heading"><div><p class="eyebrow">RECENT PLAYERS</p><h2>최근 검색</h2></div><button id="clearRecent" class="text-btn">전체 삭제</button></div>
+        <div id="recentHome" class="recent-list"><div class="empty-state">아직 검색한 플레이어가 없어요.</div></div>
+      </section>
+      <section class="content-section">
+        <div class="section-heading"><div><p class="eyebrow">POPULAR BRAWLERS</p><h2>인기 브롤러</h2></div><button class="text-btn" data-page="brawlers">전체 보기 →</button></div>
+        <div id="popularHome" class="brawler-grid compact-grid"></div>
+        <p class="data-note">※ 인기순은 실제 전체 이용자 통계가 연결되기 전까지 데모 목록입니다.</p>
+      </section>
+    </section>
+
+    <section id="searchPage" class="page">
+      <div class="page-title"><p class="eyebrow">PLAYER LOOKUP</p><h1>플레이어 검색</h1><p>태그를 입력해 플레이어를 찾아보세요.</p></div>
+      <section class="panel">
+        <form id="pageSearchForm" class="search-form">
+          <label class="sr-only" for="pageTag">플레이어 태그</label>
+          <input id="pageTag" autocomplete="off" placeholder="예: #ABC123" maxlength="20">
+          <button class="primary-btn" type="submit">검색 <span>→</span></button>
+        </form>
+      </section>
+      <section class="content-section">
+        <div class="section-heading"><h2>최근 검색</h2><button id="clearRecent2" class="text-btn">전체 삭제</button></div>
+        <div id="recentSearch" class="recent-list"></div>
+      </section>
+    </section>
+
+    <section id="brawlersPage" class="page">
+      <div class="page-title"><p class="eyebrow">BRAWLER DATABASE</p><h1>브롤러</h1><p>브롤러를 검색하고 상세 정보를 확인하세요.</p></div>
+      <div class="toolbar">
+        <div class="search-input-wrap"><span>⌕</span><input id="brawlerSearch" placeholder="브롤러 이름 검색"></div>
+        <select id="rarityFilter" aria-label="희귀도 필터"><option value="all">모든 희귀도</option></select>
+        <select id="sortSelect" aria-label="브롤러 정렬">
+          <option value="rarity">희귀도 높은 순</option><option value="name">이름 가나다순</option><option value="popular">인기순 (데모)</option>
+        </select>
+      </div>
+      <div class="list-meta"><span id="brawlerCount"></span><span>카드를 누르면 상세 정보로 이동</span></div>
+      <div id="brawlerGrid" class="brawler-grid"></div>
+    </section>
+
+    <section id="playerPage" class="page">
+      <div class="back-row"><button class="back-btn" data-page="search">← 플레이어 검색</button><button id="refreshPlayer" class="icon-btn" title="새로고침" aria-label="전적 새로고침">↻</button></div>
+      <div id="playerContent">
+        <div class="profile-card skeleton-card"><div class="skeleton line wide"></div><div class="skeleton line"></div><div class="skeleton line short"></div></div>
+      </div>
+    </section>
+
+    <section id="brawlerDetailPage" class="page">
+      <div class="back-row"><button class="back-btn" data-page="brawlers">← 브롤러 목록</button></div>
+      <div id="brawlerDetail"></div>
+    </section>
+  </main>
+
+  <nav class="mobile-nav" aria-label="하단 메뉴">
+    <button class="mobile-nav-item active" data-page="home"><span>⌂</span>홈</button>
+    <button class="mobile-nav-item" data-page="brawlers"><span>✦</span>브롤러</button>
+    <button class="mobile-nav-item" data-page="search"><span>⌕</span>플레이어 검색</button>
+  </nav>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="script.js"></script>
+</body>
+</html>
